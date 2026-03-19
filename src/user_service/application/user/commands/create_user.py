@@ -38,7 +38,6 @@ class CreateUserHandler(CommandHandler[CreateUser, UUID]):
 
         user = await self._user_service.create_user(user_id, username, full_name)
         await self._mediator.publish(self._user_service.pull_events())
-        #comments: Круто, изменения вносятся только после успешного завершения бизнес-логики и отправки события
         await self._uow.commit()
 
         logger.info("User created", extra={"user_id": user.id.to_raw(), "user": user})

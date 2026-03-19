@@ -2,7 +2,6 @@ from typing import Any, cast
 
 from user_service.application.user import dto
 
-#comments: Что-то типо DataMapper. Неплохо, но я бы поработал с типизацией и сделал такую для каждой модели/row 
 def convert_db_row_to_user_dto(user_row: Any) -> dto.User:
     return dto.User(
         id=user_row.id,

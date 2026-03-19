@@ -12,11 +12,7 @@ from user_service.domain.user.value_objects import UserId, Username
 from user_service.infrastructure.db.models.user import USERS_TABLE
 from user_service.infrastructure.db.repositories.base import SQLAlchemyRepo
 
-#comments: Сам рабочий репозиторий носит названием Impl, тогда как интерфейс называется как рабочий репозиторий (UserRepo)
-# Стоит переназвать - репозиторий - UserRepo, интерфейс - UserRepoImpl
 
-#comments: Также опять же странно, что интерфейс репозитрия пользователя находится в домене пользователя, а сам репозиторий в папке db.
-# Очень вводит в заблуждение
 class UserRepoImpl(SQLAlchemyRepo, UserRepo):
     async def acquire_user_by_id(self, user_id: UserId) -> entities.User | None:
         user: entities.User | None = await self._session.get(entities.User, user_id.to_raw(), with_for_update=True)
@@ -35,8 +31,7 @@ class UserRepoImpl(SQLAlchemyRepo, UserRepo):
         )
         return result or False
 
-    #comments: очень круто сделана обработка ошибки
-    # взависимости от конфликтующего поля - определенная ошибка
+
     def _parse_error(self, err: DBAPIError, user: entities.User) -> NoReturn:
         match err.__cause__.__cause__.constraint_name:  # type: ignore
             case "pk_users":

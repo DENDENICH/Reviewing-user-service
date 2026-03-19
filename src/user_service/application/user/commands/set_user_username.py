@@ -35,7 +35,6 @@ class SetUserUsernameHandler(CommandHandler[SetUserUsername, None]):
 
         await self._user_service.set_user_username(user_id, username)
         await self._mediator.publish(self._user_service.pull_events())
-        #comments: Круто, изменения вносятся только после успешного завершения бизнес-логики и отправки события
         await self._uow.commit()
 
         logger.info("Username updated", extra={"user_id": user_id.to_raw(), "username": username.to_raw()})

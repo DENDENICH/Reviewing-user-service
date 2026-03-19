@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from user_service.application.common.exceptions import CommitError, RollbackError
 from user_service.application.common.interfaces.uow import UnitOfWork
 
-#comments: Есть паттерн UoW, что очень круто
+
 class SQLAlchemyUoW(UnitOfWork):
     def __init__(self, session: AsyncSession) -> None:
         self._session = session

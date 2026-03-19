@@ -1,7 +1,5 @@
 from dataclasses import dataclass
 
-#comments: Снова настройки подключения жестко прописаны в файле конфигурации. Так быть не должно, это не публичные данные
-# Такие вещи необходмо читать из файла .env или переменных окружения
 @dataclass
 class DBConfig:
     host: str = "localhost"

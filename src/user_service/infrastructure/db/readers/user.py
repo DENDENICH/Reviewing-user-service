@@ -12,7 +12,6 @@ from user_service.infrastructure.db.converters.user import convert_db_row_to_use
 from user_service.infrastructure.db.models.user import USERS_TABLE
 from user_service.infrastructure.db.readers.base import SQLAlchemyReader
 
-#comments: И снова не понятно, почему reader пользхователя находится здесь, а не в домене пользователя
 class UserReaderImpl(SQLAlchemyReader, UserReader):
     async def get_user_by_id(self, user_id: UUID) -> dto.User | None:
         result = await self._session.execute(select(USERS_TABLE).where(USERS_TABLE.c.id == user_id))

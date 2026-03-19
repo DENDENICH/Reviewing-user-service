@@ -33,7 +33,7 @@ class Stub:
 P = ParamSpec("P")
 T = TypeVar("T")
 
-#comments: функция (декоратор) wrap_factory нигде в проекте больше не испольузется + не понятно, для чего нужна
+
 def wrap_factory(factory: Callable[P, T], **kwargs: Callable[..., Any]) -> Callable[P, T]:
     def provider(*args: P.args, **kwargs: P.kwargs) -> T:
         return factory(*args, **kwargs)

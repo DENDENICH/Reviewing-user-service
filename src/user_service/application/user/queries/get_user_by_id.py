@@ -9,13 +9,10 @@ from user_service.application.user.interfaces import UserReader
 
 logger = logging.getLogger(__name__)
 
-#comments: Параметры для извлечения сущностей находятся рядом с классом, который их использует.
-# Думаю, это хорошо, и пожалуй, в доменной архитектуре, как этот проект, я буду использовать такое расположение
 @dataclass(frozen=True)
 class GetUserById(Query[dto.User]):
     user_id: UUID
 
-#comments: Мне все ещё нравится четкое разделение quieries, commands и events по различным директориям :)
 class GetUserByIdHandler(QueryHandler[GetUserById, dto.User]):
     def __init__(self, user_reader: UserReader) -> None:
         self._user_reader = user_reader

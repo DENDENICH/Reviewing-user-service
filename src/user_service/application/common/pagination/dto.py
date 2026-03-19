@@ -2,7 +2,6 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Generic, TypeVar
 
-#comments: Не очень очевидная архитектура. Почему DTO для пагинации находятся в папке с ключевым компонентами, включая обработчики, события и т.д.
 from user_service.application.common.dto import DTO
 from user_service.domain.common.constants import Empty
 
@@ -13,8 +12,7 @@ class SortOrder(Enum):
     ASC = "ASC"
     DESC = "DESC"
 
-#comments: Свой созданный паттерн DTO. При масштабировании приложения, например, добавлении Redis данный слой необходимо будет дополнить
-# И почему вообще пагинации является здесь DTO???
+
 @dataclass(frozen=True)
 class Pagination:
     offset: int | Empty = Empty.UNSET

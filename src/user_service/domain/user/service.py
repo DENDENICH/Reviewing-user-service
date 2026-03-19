@@ -19,8 +19,6 @@ class UserService(BaseService):
         username: Username,
         full_name: FullName,
     ) -> entities.User:
-        #comments: можно обойтись и без доп. запроса на проверку существования пользователя, просто сделав username уникальным по всей таблице,
-        # делегировав проверку на существование username БД и просто отлавливать IntegrityError
         await self._ensure_username_not_exist(username)
 
         user = entities.User(user_id, username, full_name)
@@ -37,12 +35,7 @@ class UserService(BaseService):
         return user
 
     async def set_user_username(self, user_id: UserId, username: Username) -> None:
-        #comments: Тоже самое. Сделав метод update в репозитории на возвращение измененой сущности, мы сможем отлавлить 
-        # присутствие изменяемого пользователя по user_id
-        # query = update(self.model).where(
-        #     self.model.id == obj.id
-        # ).values(**obj.dict).returning(self.model)
-        # Если пользователь не найден, returning ничего не вернет, и мы сможем это отработать. Так мы выигрываем в скорости, посылая лишь один запрос
+       
         user = await self._user_repo.acquire_user_by_id(user_id)
         if user is None:
             raise UserIdNotExistError(user_id.to_raw())

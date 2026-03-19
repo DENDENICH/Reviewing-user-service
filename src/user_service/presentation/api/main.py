@@ -34,7 +34,6 @@ def init_api(
     setup_controllers(app)
     return app
 
-#comments: довольно необычный способ старта приложения через uvicorn. Возьму на заметку
 async def run_api(app: FastAPI, api_config: APIConfig) -> None:
     config = uvicorn.Config(
         app,

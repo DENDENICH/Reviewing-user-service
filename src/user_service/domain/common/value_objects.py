@@ -18,6 +18,5 @@ class BaseValueObject(ABC):
 class ValueObject(BaseValueObject, ABC, Generic[V]):
     value: V
 
-    #comments: Зачем этот метод, если мы можем обращаться к свойству value?
     def to_raw(self) -> V:
         return self.value

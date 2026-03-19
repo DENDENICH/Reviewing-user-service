@@ -9,7 +9,6 @@ from user_service.application.common.interfaces.uow import UnitOfWork
 from user_service.domain.user.service import UserService
 from user_service.domain.user.value_objects import UserId
 
-#comments: Определяется основной логер со всеми необходимыми настройками, созданые при сборке приложения. Возьму на заметку
 logger = logging.getLogger(__name__)
 
 

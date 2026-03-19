@@ -38,7 +38,6 @@ class SetUserFullNameHandler(CommandHandler[SetUserFullName, None]):
 
         await self._user_service.set_user_full_name(user_id, full_name)
         await self._mediator.publish(self._user_service.pull_events())
-        #comments: Круто, изменения вносятся только после успешного завершения бизнес-логики и отправки события
         await self._uow.commit()
 
         logger.info("Full name updated", extra={"user_id": user_id.to_raw(), "full_name": str(full_name)})

@@ -6,7 +6,6 @@ from user_service.domain.user import entities, value_objects as vo
 
 from .base import TimedBaseModel, mapper_registry
 
-#comments: Устаревший способ создание таблицы без orm стиля
 USERS_TABLE = sa.Table(
     "users",
     TimedBaseModel.metadata,
@@ -18,8 +17,7 @@ USERS_TABLE = sa.Table(
     sa.Column("deleted_at", sa.DateTime(timezone=True), server_default=sa.text("NULL"), nullable=True),
 )
 
-#comments: Таблица сразу регистриурется в metadata Base модели. Так, её видит alembic
-# Незнаю, стоит ли применять такое, учитывая, что это выглядит довольно странно :)
+
 mapper_registry.map_imperatively(
     entities.User,
     USERS_TABLE,
