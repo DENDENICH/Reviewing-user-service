@@ -1,0 +1,4 @@
+.env
+__pycache__
+config/config.toml
+config/prod_config.toml
